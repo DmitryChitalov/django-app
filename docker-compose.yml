@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    container_name: my_python_app
+    volumes:
+      - django_data:/prj_for_deploy
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn market_prj.wsgi:application --bind 0:8000"
+
+volumes:
+  django_data:
