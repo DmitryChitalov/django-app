@@ -19,10 +19,9 @@ deploy:
     - docker stop my_python_app || true
     - docker rm my_python_app || true
     - docker build -t django-app .
-    - docker run -d -p 8000:8000 --name my_python_app django-app
+    - docker run -d -p 8000:8000 --name my_python_app -v django_media:/prj_for_deploy/media django-app
     - docker exec my_python_app python manage.py migrate
     - docker exec my_python_app python manage.py collectstatic --noinput
     - docker exec my_python_app python manage.py loaddata db.json
-    - docker cp /home/devops/django-app/media/. my_python_app:/prj_for_deploy/media/   # <-- добавить
   only:
     - main
