@@ -1,7 +1,7 @@
 stages:
   - build
   - test
-  - deploy          # <-- Добавить эту строку
+  - deploy
 
 build:
   stage: build
@@ -12,7 +12,6 @@ test:
   stage: test
   script:
     - docker run django-app python manage.py check
-    # Убрал лишний дефис -
 
 deploy:
   stage: deploy
@@ -23,5 +22,6 @@ deploy:
     - docker run -d -p 8000:8000 --name my_python_app django-app
     - docker exec my_python_app python manage.py migrate
     - docker exec my_python_app python manage.py collectstatic --noinput
+    - docker exec my_python_app python manage.py loaddata db.json   # <-- ДОБАВИТЬ
   only:
     - main
