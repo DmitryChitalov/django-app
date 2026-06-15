@@ -1,7 +1,7 @@
 services:
   - type: web
     name: django-app
-    runtime: image
+    runtime: docker
     repo: https://gitlab.com/dchitalov/django-app
     plan: free
     dockerfilePath: ./Dockerfile
@@ -15,7 +15,7 @@ services:
       - key: ALLOWED_HOSTS
         value: django-app.onrender.com
       - key: DEBUG
-        value: 0
+        value: "False"
     dockerCommand: /bin/sh -c "python manage.py migrate && python manage.py collectstatic --noinput && gunicorn market_prj.wsgi:application --bind 0.0.0.0:10000"
 
 databases:
