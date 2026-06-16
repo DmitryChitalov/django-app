@@ -7,10 +7,10 @@ RUN pip3 install -r requirements.txt --no-cache-dir
 
 COPY . .
 
-# Применяем миграции и собираем статику
-RUN python manage.py makemigrations
-RUN python manage.py migrate
-RUN python manage.py collectstatic --noinput
+# Применяем миграции и собираем статику (используем python3)
+RUN python3 manage.py makemigrations
+RUN python3 manage.py migrate
+RUN python3 manage.py collectstatic --noinput
 
 EXPOSE 8000
 
