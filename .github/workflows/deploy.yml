@@ -1,0 +1,40 @@
+name: Deploy Django App to Render
+
+on:
+  push:
+    branches: [ main ] # или [ master ], если это ваша основная ветка
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Этот шаг необязателен, если вы используете подход с Deploy Hook
+      # Он полезен для запуска тестов перед деплоем
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django tests
+        env:
+          DJANGO_SECRET_KEY: "test-secret-key"
+          DEBUG: "False"
+          ALLOWED_HOSTS: "localhost,127.0.0.1"
+          DATABASE_URL: "sqlite:///test_db.sqlite3"
+        run: |
+          python manage.py migrate
+          python manage.py test
+
+      - name: Trigger Render Deploy
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
