@@ -1,7 +1,7 @@
 services:
   - type: web
-    name: django-app_2
-    runtime: docker          # <-- должно быть docker, а не image
+    name: django-app
+    runtime: docker
     repo: https://github.com/DmitryChitalov/django-app
     plan: free
     dockerfilePath: ./Dockerfile
@@ -9,7 +9,7 @@ services:
       - key: SECRET_KEY
         sync: false
       - key: ALLOWED_HOSTS
-        value: django-app_2.onrender.com
+        value: django-app.onrender.com
       - key: DEBUG
         value: "False"
     dockerCommand: /bin/sh -c "python manage.py migrate && python manage.py collectstatic --noinput && gunicorn market_prj.wsgi:application --bind 0.0.0.0:10000"
