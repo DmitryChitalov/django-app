@@ -12,8 +12,4 @@ services:
         value: django-app.onrender.com
       - key: DEBUG
         value: "False"
-    dockerCommand: /bin/sh -c "python3 manage.py migrate && python3 manage.py collectstatic --noinput && gunicorn market_prj.wsgi:application --bind 0.0.0.0:10000"
-
-databases:
-  - name: django-db
-    plan: free
+    # Строка dockerCommand УДАЛЕНА
